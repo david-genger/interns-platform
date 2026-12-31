@@ -4,10 +4,24 @@ import { createClient } from "@/lib/supabase/client";
 import { DevxLogo } from "@/components/Logo";
 import { getSchoolOptions, type SchoolOption } from "../actions";
 import { SignupForm } from "@/components/student/SignupForm";
+import {
+  INTERN_APPLICATIONS_PAUSED,
+  InternApplicationsPaused,
+} from "@/components/student/InternApplicationsPaused";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 export default function StudentSignupPage() {
+  if (!INTERN_APPLICATIONS_PAUSED) return <StudentSignup />;
+  return (
+    <main className="flex min-h-screen flex-col items-center justify-center gap-8 px-4 py-12">
+      <DevxLogo height={36} priority />
+      <InternApplicationsPaused />
+    </main>
+  );
+}
+
+function StudentSignup() {
   const router = useRouter();
   // Email comes from the signed-in session (captured at the sign-in step).
   const [email, setEmail] = useState<string | null>(null);

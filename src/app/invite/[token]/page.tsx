@@ -1,6 +1,10 @@
 import { getStudentByToken } from "@/lib/partners";
 import { markInviteClicked } from "../actions";
 import { SignupForm } from "@/components/student/SignupForm";
+import {
+  INTERN_APPLICATIONS_PAUSED,
+  InternApplicationsPaused,
+} from "@/components/student/InternApplicationsPaused";
 import { DevxLogo } from "@/components/Logo";
 
 export const dynamic = "force-dynamic";
@@ -45,6 +49,14 @@ export default async function InvitePage({
 
   // Fire-and-forget: record that the link was opened.
   await markInviteClicked(params.token);
+
+  if (INTERN_APPLICATIONS_PAUSED) {
+    return (
+      <Shell>
+        <InternApplicationsPaused />
+      </Shell>
+    );
+  }
 
   return (
     <main className="min-h-screen bg-slate-50">

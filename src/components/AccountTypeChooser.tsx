@@ -1,4 +1,8 @@
 import Link from "next/link";
+import {
+  INTERN_APPLICATIONS_PAUSED,
+  InternApplicationsPaused,
+} from "@/components/student/InternApplicationsPaused";
 
 type Choice = {
   href: string;
@@ -38,7 +42,9 @@ const CHOICES: Choice[] = [
 export function AccountTypeChooser() {
   return (
     <div className="grid gap-3">
-      {CHOICES.map((c) => (
+      {CHOICES.map((c) => INTERN_APPLICATIONS_PAUSED && c.href === "/signup/student" ? (
+        <InternApplicationsPaused key={c.href} />
+      ) : (
         <Link
           key={c.href}
           href={c.href}
